@@ -162,8 +162,9 @@ ENV UV_LINK_MODE=copy
 
 ENV UV_COMPILE_BYTECODE=1
 
-RUN --mount=from=ghcr.io/astral-sh/uv:0.12.10,source=/uv,target=/bin/uv \
-    set -e; \
+COPY --from=ghcr.io/astral-sh/uv:0.12.10 /uv /bin/uv
+
+RUN set -e; \
     if [ "$USE_SLIM" = "true" ]; then \
     uv pip install --system --no-deps --require-hashes -r requirements-slim.lock --no-cache-dir; \
     elif [ "$USE_CUDA" = "true" ]; then \
